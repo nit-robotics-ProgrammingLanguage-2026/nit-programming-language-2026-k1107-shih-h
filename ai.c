@@ -1,4 +1,3 @@
-/* TODO: 仕様を AI に渡して生成したプログラムをここに保存してください */
 #include <stdio.h>
 
 int main(void)
@@ -10,8 +9,8 @@ int main(void)
         return 0;
     }
 
-    char buf[1024];
-    int size = (int)fread(buf, 1, 1024, fp);
+    unsigned char buf[1024];
+    int size = (int)fread(buf, sizeof(unsigned char), 1024, fp);
     fclose(fp);
 
     int idx;
@@ -19,7 +18,12 @@ int main(void)
 
     if (0 <= idx && idx < size)
     {
-        printf("%02x\n", buf[idx]);
+        unsigned char val = buf[idx];
+        if (idx == 0 || idx == 1)
+        {
+            val = (unsigned char)(val ^ 0x80);
+        }
+        printf("%02x\n", (unsigned int)val);
     }
     else
     {
